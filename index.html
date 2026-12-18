@@ -610,6 +610,97 @@
         .account-signup-field[hidden] {
             display: none !important;
         }
+        #subscription-overlay[hidden] {
+            display: none !important;
+        }
+        #subscription-overlay {
+            position: fixed;
+            z-index: 100;
+            inset: 0;
+            display: grid;
+            place-items: center;
+            box-sizing: border-box;
+            padding: 1rem;
+            background: rgba(15, 23, 42, 0.78);
+            backdrop-filter: blur(8px);
+        }
+        .subscription-overlay-card {
+            width: min(100%, 26rem);
+            padding: 2rem 1.5rem 1.5rem;
+            border: 1px solid rgba(255, 255, 255, 0.85);
+            border-radius: 1.5rem;
+            background: #fff;
+            text-align: center;
+            box-shadow: 0 24px 60px rgba(15, 23, 42, 0.34);
+        }
+        .subscription-overlay-icon {
+            display: grid;
+            width: 4rem;
+            height: 4rem;
+            margin: 0 auto 1rem;
+            place-items: center;
+            border-radius: 1.25rem;
+            background: #fff1f2;
+            color: #e11d48;
+        }
+        .subscription-overlay-card h2 {
+            margin: 0;
+            color: #0f172a;
+            font-size: 1.35rem;
+            font-weight: 800;
+        }
+        .subscription-overlay-card > p {
+            margin: 0.65rem auto 0;
+            max-width: 21rem;
+            color: #64748b;
+            font-size: 0.9rem;
+            line-height: 1.55;
+        }
+        .subscription-overlay-card .subscription-overlay-date {
+            margin-top: 0.45rem;
+            color: #94a3b8;
+            font-size: 0.75rem;
+        }
+        .subscription-overlay-actions {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 0.65rem;
+            margin-top: 1.25rem;
+        }
+        .subscription-overlay-actions button {
+            display: inline-flex;
+            min-height: 3rem;
+            align-items: center;
+            justify-content: center;
+            gap: 0.45rem;
+            border: 0;
+            border-radius: 0.85rem;
+            font: inherit;
+            font-size: 0.85rem;
+            font-weight: 750;
+            cursor: pointer;
+            transition: transform 180ms ease, box-shadow 180ms ease, filter 180ms ease;
+        }
+        .subscription-overlay-actions button:hover {
+            transform: translateY(-1px);
+            filter: none;
+        }
+        .subscription-pay-button {
+            background: linear-gradient(135deg, #059669, #047857);
+            color: #fff;
+            box-shadow: 0 8px 18px rgba(5, 150, 105, 0.22);
+        }
+        .subscription-contact-button {
+            border: 1px solid #cbd5e1 !important;
+            background: #fff;
+            color: #334155;
+            box-shadow: 0 5px 12px rgba(15, 23, 42, 0.08);
+        }
+        @media (max-width: 420px) {
+            .subscription-overlay-actions {
+                grid-template-columns: 1fr;
+            }
+        }
         #account-auth-switch {
             display: flex;
             align-items: center;
@@ -1097,6 +1188,26 @@
             <h2 id="store-status-title" class="mb-2 text-xl font-bold text-slate-900"></h2>
             <p id="store-status-message" class="mx-auto max-w-xl text-sm text-slate-600"></p>
         </div>
+        <div id="subscription-overlay" hidden role="dialog" aria-modal="true" aria-labelledby="subscription-overlay-title">
+            <div class="subscription-overlay-card">
+                <div class="subscription-overlay-icon">
+                    <i data-lucide="shield-alert" class="w-8 h-8"></i>
+                </div>
+                <h2 id="subscription-overlay-title">Catálogo suspendido</h2>
+                <p id="subscription-overlay-message">La cuota mensual no está al día. Renueva el servicio para volver a activar tu catálogo.</p>
+                <p id="subscription-overlay-date" class="subscription-overlay-date"></p>
+                <div class="subscription-overlay-actions">
+                    <button type="button" id="subscription-pay-button" class="subscription-pay-button">
+                        <i data-lucide="credit-card" class="w-5 h-5"></i>
+                        Pagar cuota mensual
+                    </button>
+                    <button type="button" id="subscription-contact-button" class="subscription-contact-button">
+                        <i data-lucide="message-circle" class="w-5 h-5"></i>
+                        Contactarme
+                    </button>
+                </div>
+            </div>
+        </div>
         
         <!-- Sección de Búsqueda y Filtros por Etiquetas -->
         <section class="mb-8 space-y-3">
@@ -1419,6 +1530,8 @@
         window.addEventListener('DOMContentLoaded', initializeApp);
 
         async function initializeApp() {
+            document.getElementById('subscription-pay-button').addEventListener('click', paySubscription);
+            document.getElementById('subscription-contact-button').addEventListener('click', contactSubscriptionAdmin);
             document.addEventListener('click', (event) => {
                 const menu = document.getElementById('header-menu');
                 const menuToggle = document.getElementById('header-menu-toggle');
@@ -1690,6 +1803,7 @@
                     'Catálogo suspendido',
                     `Este catálogo está temporalmente desactivado porque la cuota mensual no está al día. ${endDateText}`
                 );
+                showSubscriptionOverlay(catalog);
                 return false;
             }
             currentCatalog = catalog;
@@ -1709,6 +1823,7 @@
             renderProducts();
             renderCart();
             hideStoreStatus();
+            hideSubscriptionOverlay();
             if (!isOwner) applyAdminMode(false);
             return true;
         }
@@ -1717,6 +1832,34 @@
             const url = new URL(window.location.href);
             url.searchParams.set('store', slug);
             window.history.replaceState({}, '', url);
+        }
+
+        function showSubscriptionOverlay(catalog) {
+            const overlay = document.getElementById('subscription-overlay');
+            const date = document.getElementById('subscription-overlay-date');
+            date.textContent = catalog.subscription_ends_at
+                ? `Vencimiento registrado: ${catalog.subscription_ends_at}`
+                : 'No hay una fecha de vencimiento registrada.';
+            overlay.hidden = false;
+            document.body.style.overflow = 'hidden';
+            lucide.createIcons();
+            document.getElementById('subscription-pay-button').focus();
+        }
+
+        function hideSubscriptionOverlay() {
+            const overlay = document.getElementById('subscription-overlay');
+            overlay.hidden = true;
+            document.body.style.overflow = '';
+        }
+
+        function paySubscription() {
+            const text = encodeURIComponent('Hola, quiero pagar la cuota mensual de mi catálogo y renovar el servicio.');
+            window.open('https://wa.me/573005586563?text=' + text, '_blank', 'noopener,noreferrer');
+        }
+
+        function contactSubscriptionAdmin() {
+            const text = encodeURIComponent('Hola, tengo una consulta sobre la suspensión de mi catálogo.');
+            window.open('https://wa.me/573005586563?text=' + text, '_blank', 'noopener,noreferrer');
         }
 
         function showStoreStatus(title, message) {
