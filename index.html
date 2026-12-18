@@ -743,6 +743,7 @@
             backdrop-filter: blur(8px);
         }
         .subscription-overlay-card {
+            position: relative;
             width: min(100%, 26rem);
             padding: 2rem 1.5rem 1.5rem;
             border: 1px solid rgba(255, 255, 255, 0.85);
@@ -778,6 +779,26 @@
             margin-top: 0.45rem;
             color: #94a3b8;
             font-size: 0.75rem;
+        }
+        .subscription-overlay-close {
+            position: absolute;
+            top: 0.75rem;
+            right: 0.75rem;
+            display: grid;
+            width: 2.5rem;
+            height: 2.5rem;
+            place-items: center;
+            border: 1px solid #e2e8f0;
+            border-radius: 9999px;
+            background: #fff;
+            color: #64748b;
+            cursor: pointer;
+            box-shadow: 0 5px 12px rgba(15, 23, 42, 0.08);
+        }
+        .subscription-overlay-close:hover {
+            border-color: #fecaca;
+            background: #fff1f2;
+            color: #be123c;
         }
         .subscription-overlay-actions {
             display: grid;
@@ -1506,6 +1527,9 @@
         </section>
         <div id="subscription-overlay" hidden role="dialog" aria-modal="true" aria-labelledby="subscription-overlay-title">
             <div class="subscription-overlay-card">
+                <button type="button" id="subscription-overlay-close" class="subscription-overlay-close" aria-label="Cerrar y volver a todas las tiendas">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
                 <div class="subscription-overlay-icon">
                     <i data-lucide="shield-alert" class="w-8 h-8"></i>
                 </div>
@@ -1862,6 +1886,10 @@
         async function initializeApp() {
             document.getElementById('subscription-pay-button').addEventListener('click', paySubscription);
             document.getElementById('subscription-contact-button').addEventListener('click', contactSubscriptionAdmin);
+            document.getElementById('subscription-overlay-close').addEventListener('click', closeSubscriptionAndReturn);
+            document.getElementById('subscription-overlay').addEventListener('click', (event) => {
+                if (event.target === event.currentTarget) closeSubscriptionAndReturn();
+            });
             window.addEventListener('popstate', () => {
                 const slug = new URLSearchParams(window.location.search).get('store') || '';
                 handleAuthStateChange('POPSTATE', currentUser ? currentUser : null, ++authStateVersion);
@@ -1877,7 +1905,8 @@
                 if (event.key === 'Escape') {
                     closeHeaderMenu();
                     if (!document.getElementById('account-auth-modal').hidden) closeAccountModal();
-                        if (!document.getElementById('product-image-modal').hidden) closeProductImageModal();
+                    if (!document.getElementById('product-image-modal').hidden) closeProductImageModal();
+                    if (!document.getElementById('subscription-overlay').hidden) closeSubscriptionAndReturn();
                 }
             });
 
@@ -2323,6 +2352,10 @@
             const overlay = document.getElementById('subscription-overlay');
             overlay.hidden = true;
             document.body.style.overflow = '';
+        }
+
+        async function closeSubscriptionAndReturn() {
+            await returnToStoreDirectory();
         }
 
         function paySubscription() {
