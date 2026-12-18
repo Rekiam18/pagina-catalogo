@@ -2331,10 +2331,10 @@
             return Number.isFinite(endDate.getTime()) && endDate.getTime() > Date.now();
         }
 
-        function updateSubscriptionReminder(catalog) {
+        function updateSubscriptionReminder(catalog, isOwner = false) {
             const reminder = document.getElementById('subscription-reminder');
             const message = document.getElementById('subscription-reminder-message');
-            if (!catalog || !catalog.subscription_ends_at) {
+            if (!isOwner || !catalog || !catalog.subscription_ends_at) {
                 reminder.hidden = true;
                 return;
             }
@@ -2370,6 +2370,7 @@
                 clearCatalogView();
                 currentCatalog = catalog;
                 currentStoreSlug = catalog.slug;
+                document.getElementById('subscription-reminder').hidden = true;
                 document.getElementById('store-directory').hidden = true;
                 applyAdminMode(false);
                 const endDateText = catalog.subscription_ends_at
@@ -2397,7 +2398,10 @@
             cart = loadCartForStore(currentStoreSlug);
             syncCategoriesWithProducts();
             applySettingsToUI();
-            updateSubscriptionReminder(catalog);
+            updateSubscriptionReminder(
+                catalog,
+                isOwner && !!currentUser && catalog.owner_id === currentUser.id
+            );
             document.getElementById('store-directory').hidden = true;
             document.getElementById('catalog-view').hidden = false;
             document.getElementById('store-header-search').hidden = false;
@@ -2514,7 +2518,7 @@
                 const { data, error } = result;
                 if (error) throw error;
                 currentCatalog = data;
-                updateSubscriptionReminder(currentCatalog);
+                updateSubscriptionReminder(currentCatalog, true);
                 return true;
             } catch (error) {
                 console.error('Error guardando el catálogo en Supabase:', error);
