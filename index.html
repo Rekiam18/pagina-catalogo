@@ -62,6 +62,144 @@
             align-items: center;
             gap: 0.75rem;
         }
+        .store-header-shell {
+            display: flex;
+            min-height: 7.25rem;
+            flex-direction: column;
+            justify-content: center;
+            gap: 0.55rem;
+            padding: 0.55rem 0;
+        }
+        .store-header-actions {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        .store-header-left-actions {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        .store-header-left-actions > button,
+        .store-header-left-actions .header-menu-wrapper,
+        .admin-header-actions {
+            border-radius: 0.9rem;
+        }
+        .admin-header-actions {
+            display: none;
+            align-items: center;
+            gap: 0.35rem;
+            padding: 0.25rem;
+            border: 1px solid #fde68a;
+            background: rgba(255, 251, 235, 0.96);
+            box-shadow: 0 6px 16px rgba(180, 83, 9, 0.08);
+        }
+        #admin-header-actions[hidden] {
+            display: none !important;
+        }
+        #admin-header-actions:not([hidden]) {
+            display: flex;
+        }
+        .admin-header-actions button {
+            min-height: 2.35rem;
+            border: 1px solid #e2e8f0;
+            border-radius: 0.7rem;
+            background: #fff;
+            color: #475569;
+            padding: 0.45rem 0.65rem;
+            font: inherit;
+            font-size: 0.75rem;
+            font-weight: 700;
+            cursor: pointer;
+            box-shadow: 0 3px 8px rgba(15, 23, 42, 0.06);
+        }
+        .admin-header-actions button:hover {
+            border-color: #a7f3d0;
+            background: #f0fdf4;
+            color: #047857;
+        }
+        .store-header-shell {
+            isolation: isolate;
+        }
+        .store-header-left-actions {
+            padding: 0.3rem;
+            border: 1px solid #e2e8f0;
+            border-radius: 1.1rem;
+            background: rgba(248, 250, 252, 0.92);
+            box-shadow: 0 8px 22px rgba(15, 23, 42, 0.06);
+        }
+        .store-header-actions .catalog-search {
+            padding: 0.25rem;
+            border: 1px solid #e2e8f0;
+            border-radius: 1rem;
+            background: rgba(255, 255, 255, 0.96);
+            box-shadow: 0 8px 22px rgba(15, 23, 42, 0.06);
+        }
+        .store-header-actions .catalog-search input {
+            border: 0;
+            background: transparent;
+        }
+        .store-header-actions .catalog-search {
+            flex: 0 1 21rem;
+            max-width: 21rem;
+            width: 42%;
+            margin-left: 1rem;
+        }
+        #store-header-search[hidden] {
+            display: none !important;
+        }
+        .store-header-brand {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            min-width: 0;
+        }
+        #store-header-logo,
+        #store-header-logo-image {
+            width: 3.25rem;
+            height: 3.25rem;
+            flex: 0 0 3.25rem;
+            border-radius: 0.95rem;
+        }
+        #store-header-logo {
+            display: grid;
+            place-items: center;
+        }
+        #store-header-logo-image {
+            display: block;
+            border: 1px solid #e2e8f0;
+            background: #fff;
+            object-fit: cover;
+            box-shadow: 0 5px 14px rgba(15, 23, 42, 0.08);
+        }
+        #store-header-logo-image[hidden] {
+            display: none;
+        }
+        @media (max-width: 640px) {
+            .store-header-actions {
+                gap: 0.35rem;
+            }
+            .store-header-left-actions {
+                gap: 0.35rem;
+                max-width: 58%;
+                overflow-x: auto;
+            }
+            .admin-header-actions {
+                max-width: 100%;
+                overflow-x: auto;
+            }
+            .store-header-actions .catalog-search {
+                flex: 1 1 8rem;
+                width: auto;
+                max-width: 12rem;
+                margin-left: 0.35rem;
+            }
+            .store-header-actions .catalog-search input {
+                height: 2.5rem;
+                padding-right: 2.25rem;
+            }
+        }
         .catalog-filter-row {
             display: flex;
             align-items: center;
@@ -412,21 +550,6 @@
             border-color: #10b981;
             box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.14);
         }
-        #admin-banner button:first-of-type {
-            border: 1px solid #fcd34d;
-            border-radius: 0.75rem;
-            background: white;
-            color: #92400e;
-            font-weight: 600;
-            transition: background-color 160ms ease, transform 160ms ease, box-shadow 160ms ease;
-        }
-        #admin-banner button:first-of-type:hover {
-            background: #fffbeb;
-            box-shadow: 0 4px 10px rgba(217, 119, 6, 0.12);
-            filter: none;
-            transform: translateY(-1px);
-        }
-        #admin-banner button:nth-of-type(2),
         #empty-state > button,
         #product-form button[type="submit"],
         #settings-modal button[type="submit"],
@@ -435,14 +558,12 @@
             font-weight: 700;
             transition: background-color 160ms ease, transform 160ms ease, box-shadow 160ms ease;
         }
-        #admin-banner button:nth-of-type(2),
         #empty-state > button,
         #product-form button[type="submit"],
         #settings-modal button[type="submit"] {
             background: linear-gradient(135deg, #059669, #047857);
             box-shadow: 0 5px 13px rgba(5, 150, 105, 0.18);
         }
-        #admin-banner button:last-of-type:hover,
         #empty-state > button:hover,
         #product-form button[type="submit"]:hover,
         #settings-modal button[type="submit"]:hover {
@@ -450,9 +571,6 @@
             box-shadow: 0 8px 18px rgba(5, 150, 105, 0.23);
             filter: none;
             transform: translateY(-1px);
-        }
-        #admin-banner[hidden] {
-            display: none !important;
         }
         #product-modal[hidden],
         #settings-modal[hidden],
@@ -696,6 +814,126 @@
             color: #334155;
             box-shadow: 0 5px 12px rgba(15, 23, 42, 0.08);
         }
+        #back-to-directory-btn {
+            min-height: 2.5rem;
+            border: 1px solid #a7f3d0 !important;
+            border-radius: 0.85rem !important;
+            background: linear-gradient(135deg, #ecfdf5, #f0fdfa) !important;
+            color: #047857 !important;
+            box-shadow: 0 5px 14px rgba(16, 185, 129, 0.12);
+            transition: border-color 180ms ease, background 180ms ease, box-shadow 180ms ease, transform 180ms ease;
+        }
+        #back-to-directory-btn:hover {
+            border-color: #34d399 !important;
+            background: linear-gradient(135deg, #d1fae5, #ecfdf5) !important;
+            box-shadow: 0 8px 18px rgba(16, 185, 129, 0.18);
+            transform: translateY(-1px);
+        }
+        .store-directory {
+            margin-bottom: 1.5rem;
+        }
+        .store-directory[hidden],
+        #catalog-view[hidden] {
+            display: none !important;
+        }
+        .store-directory-header {
+            display: flex;
+            align-items: end;
+            justify-content: space-between;
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+        .store-directory-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+            gap: 1rem;
+        }
+        .store-directory-card {
+            display: flex;
+            min-height: 11.5rem;
+            flex-direction: column;
+            justify-content: space-between;
+            padding: 1.15rem;
+            border: 1px solid #e2e8f0;
+            border-radius: 1.25rem;
+            background: linear-gradient(145deg, #fff, #f8fafc);
+            box-shadow: 0 8px 22px rgba(15, 23, 42, 0.06);
+        }
+        .store-directory-card:hover {
+            border-color: #a7f3d0;
+            box-shadow: 0 12px 28px rgba(16, 185, 129, 0.12);
+            transform: translateY(-2px);
+        }
+        .store-directory-icon {
+            display: grid;
+            width: 3rem;
+            height: 3rem;
+            margin-bottom: 0.8rem;
+            place-items: center;
+            border-radius: 1rem;
+            background: #ecfdf5;
+            color: #059669;
+        }
+        .store-directory-logo {
+            display: block;
+            width: 4rem;
+            height: 4rem;
+            border: 1px solid #e2e8f0;
+            border-radius: 1.1rem;
+            background: #fff;
+            object-fit: cover;
+            box-shadow: 0 6px 16px rgba(15, 23, 42, 0.08);
+        }
+        .store-directory-card-header {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            margin-bottom: 0.8rem;
+        }
+        .store-directory-card-name {
+            margin: 0;
+            color: #0f172a;
+            font-size: 1rem;
+            font-weight: 800;
+            line-height: 1.25;
+        }
+        .store-directory-card h2 {
+            margin: 0;
+            color: #0f172a;
+            font-size: 1rem;
+            font-weight: 800;
+        }
+        .store-directory-card p {
+            margin: 0.35rem 0 0.9rem;
+            color: #64748b;
+            font-size: 0.78rem;
+        }
+        .store-directory-card .store-directory-description {
+            display: -webkit-box;
+            min-height: 2.5rem;
+            margin-bottom: 0.75rem;
+            overflow: hidden;
+            color: #475569;
+            line-height: 1.25rem;
+            -webkit-box-orient: vertical;
+            -webkit-line-clamp: 2;
+        }
+        .store-directory-open {
+            display: inline-flex;
+            min-height: 2.5rem;
+            align-items: center;
+            justify-content: center;
+            gap: 0.4rem;
+            border: 0;
+            border-radius: 0.75rem;
+            background: linear-gradient(135deg, #059669, #047857);
+            color: #fff;
+            font: inherit;
+            font-size: 0.82rem;
+            font-weight: 750;
+            cursor: pointer;
+            box-shadow: 0 6px 14px rgba(5, 150, 105, 0.16);
+        }
         @media (max-width: 420px) {
             .subscription-overlay-actions {
                 grid-template-columns: 1fr;
@@ -864,6 +1102,9 @@
             flex: 0 0 3rem;
             border-radius: 0.75rem;
             object-fit: cover;
+        }
+        #cart-footer[hidden] {
+            display: none !important;
         }
         .cart-customer-card {
             padding: 1rem;
@@ -1115,20 +1356,14 @@
     <!-- Barra de Navegación Superior -->
     <header class="sticky top-0 z-30 bg-white/90 backdrop-blur-md border-b border-slate-200 shadow-sm">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="flex items-center justify-between h-16 sm:h-20 gap-3">
-                <!-- Logo / Nombre de Tienda -->
-                <div class="flex items-center gap-2.5">
-                    <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-emerald-600 to-teal-500 flex items-center justify-center text-white shadow-md shadow-emerald-500/20">
-                        <i data-lucide="shopping-bag" class="w-5 h-5"></i>
-                    </div>
-                    <div>
-                        <h1 id="store-title-display" class="font-bold text-lg sm:text-xl text-slate-900 leading-tight">Mi Tienda</h1>
-                        <p class="text-xs text-slate-500 hidden sm:block">Catálogo Digital & Apartados</p>
-                    </div>
-                </div>
-
-                <!-- Menú y lista de apartados -->
-                <div class="header-actions flex items-center gap-2 sm:gap-3">
+            <div class="store-header-shell">
+                <!-- Acciones superiores -->
+                <div class="store-header-actions header-actions">
+                    <div class="store-header-left-actions">
+                    <button id="back-to-directory-btn" type="button" onclick="returnToStoreDirectory()" hidden class="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-2.5 py-2 text-xs font-bold text-slate-600 shadow-sm hover:border-emerald-300 hover:bg-emerald-50 hover:text-emerald-700 transition">
+                        <i data-lucide="layout-grid" class="w-4 h-4"></i>
+                        <span class="hidden md:inline">Todas las tiendas</span>
+                    </button>
                     <div class="header-menu-wrapper">
                         <button id="header-menu-toggle" onclick="toggleHeaderMenu()" aria-expanded="false" aria-controls="header-menu" class="menu-trigger px-3 py-2.5 rounded-xl bg-white text-slate-700 hover:bg-emerald-50 border border-slate-200 shadow-sm flex items-center gap-2 text-sm font-semibold">
                             <span class="menu-icon w-7 h-7 rounded-lg bg-emerald-100 text-emerald-700 flex items-center justify-center">
@@ -1138,6 +1373,10 @@
                             <i data-lucide="chevron-down" class="menu-chevron w-4 h-4 text-slate-400"></i>
                         </button>
                         <div id="header-menu" aria-hidden="true" hidden class="hidden absolute right-0 top-full mt-2 w-56 p-2 rounded-2xl bg-white border border-slate-200 shadow-xl shadow-slate-900/10 z-40">
+                            <button onclick="closeHeaderMenu(); returnToStoreDirectory()" class="w-full px-3 py-2.5 rounded-xl text-left text-sm font-medium text-slate-700 hover:bg-emerald-50 hover:text-emerald-800 flex items-center gap-3">
+                                <span class="w-8 h-8 rounded-lg bg-slate-100 text-slate-700 flex items-center justify-center"><i data-lucide="layout-grid" class="w-4 h-4"></i></span>
+                                Todas las tiendas
+                            </button>
                             <button onclick="closeHeaderMenu(); contactDirectWhatsApp()" class="w-full px-3 py-2.5 rounded-xl text-left text-sm font-medium text-slate-700 hover:bg-emerald-50 hover:text-emerald-800 flex items-center gap-3">
                                 <span class="w-8 h-8 rounded-lg bg-emerald-100 text-emerald-700 flex items-center justify-center"><i data-lucide="message-circle" class="w-4 h-4"></i></span>
                                 Contactar por WhatsApp
@@ -1154,32 +1393,46 @@
                         <span class="hidden sm:inline">Apartados</span>
                         <span id="cart-badge" class="bg-emerald-500 text-white text-xs font-bold px-2 py-0.5 rounded-full min-w-[22px] text-center">0</span>
                     </button>
+                    <div id="admin-header-actions" class="admin-header-actions" hidden>
+                        <button type="button" onclick="openSettingsModal()" title="Configuración">
+                            <i data-lucide="sliders" class="inline w-4 h-4"></i>
+                            <span class="hidden lg:inline">Configuración</span>
+                        </button>
+                        <button type="button" onclick="openProductModal()" title="Nuevo producto">
+                            <i data-lucide="plus" class="inline w-4 h-4"></i>
+                            <span class="hidden lg:inline">Nuevo producto</span>
+                        </button>
+                        <button type="button" onclick="copyStoreLink()" title="Copiar enlace">
+                            <i data-lucide="link" class="inline w-4 h-4"></i>
+                            <span class="hidden lg:inline">Copiar enlace</span>
+                        </button>
+                        <button type="button" onclick="signOutAccount()" title="Cerrar sesión">
+                            <i data-lucide="log-out" class="inline w-4 h-4"></i>
+                            <span class="hidden lg:inline">Salir</span>
+                        </button>
+                    </div>
+                    </div>
+                    <div id="store-header-search" class="catalog-search relative" hidden>
+                        <i data-lucide="search" class="catalog-search-icon w-5 h-5 text-slate-400"></i>
+                        <input type="text" id="search-input" placeholder="Buscar productos...">
+                        <button id="clear-search-btn" onclick="clearSearch()" class="button-icon hidden absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 p-1">
+                            <i data-lucide="x" class="w-4 h-4"></i>
+                        </button>
+                    </div>
+                </div>
+                <div class="store-header-brand">
+                    <div id="store-header-logo" class="bg-gradient-to-tr from-emerald-600 to-teal-500 text-white shadow-md shadow-emerald-500/20">
+                        <i data-lucide="shopping-bag" class="w-6 h-6"></i>
+                    </div>
+                    <img id="store-header-logo-image" alt="Logo de la tienda" hidden>
+                    <div class="min-w-0">
+                        <h1 id="store-title-display" class="truncate font-bold text-lg sm:text-xl text-slate-900 leading-tight">Catálogos</h1>
+                        <p id="store-subtitle-display" class="text-xs text-slate-500 hidden sm:block">Elige una tienda para ver su catálogo</p>
+                    </div>
                 </div>
             </div>
         </div>
 
-        <!-- Barra de Herramientas del Administrador (Visible solo en Modo Admin) -->
-        <div id="admin-banner" aria-hidden="true" hidden class="hidden bg-amber-50 border-t border-amber-200 px-4 py-3">
-            <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-3">
-                <div class="flex items-center gap-2 text-amber-800 text-sm font-medium">
-                    <span class="flex h-2.5 w-2.5 relative">
-                        <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-amber-500 opacity-75"></span>
-                        <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-amber-600"></span>
-                    </span>
-                    <span>Modo Administrador activo: puedes modificar el inventario, añadir artículos y eliminar productos.</span>
-                </div>
-                <div class="flex flex-wrap items-center gap-2">
-                    <button onclick="openSettingsModal()" class="px-3 py-1.5 rounded-lg bg-white text-slate-700 hover:bg-slate-100 border border-amber-300 text-xs sm:text-sm font-medium flex items-center gap-1.5 transition">
-                        <i data-lucide="sliders" class="w-4 h-4"></i> Config. Tienda / WhatsApp
-                    </button>
-                    <button onclick="openProductModal()" class="px-3.5 py-1.5 rounded-lg bg-emerald-600 text-white hover:bg-emerald-700 text-xs sm:text-sm font-semibold flex items-center gap-1.5 shadow-sm transition">
-                        <i data-lucide="plus" class="w-4 h-4"></i> Nuevo Producto
-                    </button>
-                    <button onclick="copyStoreLink()" class="store-link-button">Copiar enlace de la tienda</button>
-                    <button onclick="signOutAccount()" class="store-link-button">Cerrar sesión</button>
-                </div>
-            </div>
-        </div>
     </header>
 
     <!-- Contenido Principal -->
@@ -1188,6 +1441,17 @@
             <h2 id="store-status-title" class="mb-2 text-xl font-bold text-slate-900"></h2>
             <p id="store-status-message" class="mx-auto max-w-xl text-sm text-slate-600"></p>
         </div>
+        <section id="store-directory" class="store-directory" hidden>
+            <div class="store-directory-header">
+                <div>
+                    <p class="text-xs font-bold uppercase tracking-wider text-emerald-600">Catálogos disponibles</p>
+                    <h1 class="mt-1 text-2xl font-bold text-slate-900">Elige una tienda</h1>
+                </div>
+            </div>
+            <div id="store-directory-grid" class="store-directory-grid">
+                <p class="text-sm text-slate-500">Cargando tiendas...</p>
+            </div>
+        </section>
         <div id="subscription-overlay" hidden role="dialog" aria-modal="true" aria-labelledby="subscription-overlay-title">
             <div class="subscription-overlay-card">
                 <div class="subscription-overlay-icon">
@@ -1209,6 +1473,7 @@
             </div>
         </div>
         
+        <div id="catalog-view" hidden>
         <!-- Sección de Búsqueda y Filtros por Etiquetas -->
         <section class="mb-8 space-y-3">
             <div class="catalog-filter-row flex items-center gap-3 min-w-0">
@@ -1217,14 +1482,6 @@
                     <!-- Las etiquetas se generan dinámicamente aquí -->
                 </div>
 
-                <!-- Buscador a la derecha -->
-                <div class="catalog-search relative flex-[0_0_42%] sm:flex-[0_0_300px] min-w-0">
-                    <i data-lucide="search" class="catalog-search-icon w-5 h-5 text-slate-400"></i>
-                    <input type="text" id="search-input" placeholder="Buscar productos...">
-                    <button id="clear-search-btn" onclick="clearSearch()" class="button-icon hidden absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 p-1">
-                        <i data-lucide="x" class="w-4 h-4"></i>
-                    </button>
-                </div>
             </div>
 
             <!-- Ordenar y Contador -->
@@ -1255,6 +1512,7 @@
                 Ver todo el catálogo
             </button>
         </div>
+        </div>
 
     </main>
 
@@ -1283,7 +1541,7 @@
         </div>
 
         <!-- Formulario de Cliente y Botón WhatsApp -->
-        <div id="cart-footer" class="p-5 border-t border-slate-200 bg-slate-50 space-y-4">
+        <div id="cart-footer" hidden class="p-5 border-t border-slate-200 bg-slate-50 space-y-4">
             <div class="cart-customer-card">
                 <h3 class="cart-customer-card-title">Datos para tu pedido</h3>
                 <div class="cart-customer-fields">
@@ -1364,7 +1622,7 @@
                     <input type="text" id="prod-image" placeholder="https://ejemplo.com/imagen.jpg" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:border-emerald-500 outline-none">
                     <p class="text-[11px] text-slate-400 mt-1">O selecciona una imagen guardada en tu equipo.</p>
                     <input type="file" id="prod-image-file" accept="image/png,image/jpeg,image/webp,image/gif" class="mt-2 block w-full text-sm text-slate-600 file:mr-3 file:rounded-lg file:border-0 file:bg-emerald-50 file:px-3 file:py-2 file:text-sm file:font-semibold file:text-emerald-700 hover:file:bg-emerald-100">
-                    <p id="prod-image-file-status" class="text-[11px] text-slate-400 mt-1">Máximo 1 MB por imagen.</p>
+                    <p id="prod-image-file-status" class="text-[11px] text-slate-400 mt-1">Máximo 5 MB por imagen.</p>
                 </div>
 
                 <div class="product-field">
@@ -1393,6 +1651,17 @@
                 <div>
                     <label class="block text-xs font-semibold text-slate-700 mb-1">Nombre de tu Tienda / Negocio</label>
                     <input type="text" id="cfg-store-name" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:border-emerald-500 outline-none">
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-slate-700 mb-1">Descripción breve para el menú de tiendas</label>
+                    <textarea id="cfg-store-description" rows="3" maxlength="180" placeholder="Ej. Ropa, accesorios y productos para toda la familia." class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:border-emerald-500 outline-none resize-none"></textarea>
+                    <p class="text-[11px] text-slate-500 mt-1">Máximo 180 caracteres.</p>
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-slate-700 mb-1">Logo o imagen de la tienda</label>
+                    <input type="file" id="cfg-store-logo" accept="image/png,image/jpeg,image/webp" class="mt-1 block w-full text-sm text-slate-600 file:mr-3 file:rounded-lg file:border-0 file:bg-emerald-50 file:px-3 file:py-2 file:text-sm file:font-semibold file:text-emerald-700">
+                    <img id="cfg-store-logo-preview" alt="Vista previa del logo" hidden class="mt-2 h-20 w-20 rounded-2xl border border-slate-200 object-cover">
+                    <p id="cfg-store-logo-status" class="text-[11px] text-slate-500 mt-1">Máximo 5 MB. Puedes usar PNG, JPG o WebP.</p>
                 </div>
                 <div>
                     <label class="block text-xs font-semibold text-slate-700 mb-1">Número de WhatsApp (con código de país, sin +)</label>
@@ -1505,6 +1774,8 @@
 
         const DEFAULT_SETTINGS = {
             storeName: 'Aura Store',
+            storeDescription: '',
+            storeLogo: '',
             whatsappNumber: '573001234567',
             currency: '$',
             categories: []
@@ -1532,6 +1803,10 @@
         async function initializeApp() {
             document.getElementById('subscription-pay-button').addEventListener('click', paySubscription);
             document.getElementById('subscription-contact-button').addEventListener('click', contactSubscriptionAdmin);
+            window.addEventListener('popstate', () => {
+                const slug = new URLSearchParams(window.location.search).get('store') || '';
+                handleAuthStateChange('POPSTATE', currentUser ? currentUser : null, ++authStateVersion);
+            });
             document.addEventListener('click', (event) => {
                 const menu = document.getElementById('header-menu');
                 const menuToggle = document.getElementById('header-menu-toggle');
@@ -1563,10 +1838,11 @@
             });
             document.getElementById('prod-image').addEventListener('input', (event) => {
                 document.getElementById('prod-image-file').value = '';
-                document.getElementById('prod-image-file-status').textContent = 'Máximo 1 MB por imagen.';
+                document.getElementById('prod-image-file-status').textContent = 'Máximo 5 MB por imagen.';
                 updateProductImagePreview();
             });
             document.getElementById('prod-image-file').addEventListener('change', handleProductImageFile);
+            document.getElementById('cfg-store-logo').addEventListener('change', handleStoreLogoFile);
 
             lucide.createIcons();
             if (!initializeSupabase()) {
@@ -1640,11 +1916,19 @@
             const user = currentUser;
             if (!user || version !== authStateVersion) return;
             try {
-                const { data, error } = await supabaseClient
+                let result = await supabaseClient
                     .from('catalogs')
-                    .select('id,owner_id,slug,store_name,whatsapp_number,currency,categories,products,subscription_ends_at,updated_at')
+                    .select('id,owner_id,slug,store_name,store_description,store_logo,whatsapp_number,currency,categories,products,subscription_ends_at,updated_at')
                     .eq('owner_id', user.id)
                     .maybeSingle();
+                if (isMissingCatalogColumnError(result.error)) {
+                    result = await supabaseClient
+                        .from('catalogs')
+                        .select('id,owner_id,slug,store_name,whatsapp_number,currency,categories,products,updated_at')
+                        .eq('owner_id', user.id)
+                        .maybeSingle();
+                }
+                const { data, error } = result;
                 if (error) throw error;
                 if (version !== authStateVersion) return;
 
@@ -1721,35 +2005,49 @@
                 whatsapp_number: String(metadata.whatsapp_number || ''),
                 currency: '$',
                 categories: [],
-                products: [],
-                subscription_ends_at: new Date(Date.now() + (30 * 24 * 60 * 60 * 1000)).toISOString()
+                products: []
             };
             const { data, error } = await supabaseClient
                 .from('catalogs')
                 .insert(newCatalog)
-                .select('id,owner_id,slug,store_name,whatsapp_number,currency,categories,products,subscription_ends_at,updated_at')
+                .select('id,owner_id,slug,store_name,store_description,store_logo,whatsapp_number,currency,categories,products,subscription_ends_at,updated_at')
                 .single();
-            if (error) throw error;
-            return data;
+            if (!isMissingCatalogColumnError(error)) {
+                if (error) throw error;
+                return data;
+            }
+            const fallback = await supabaseClient
+                .from('catalogs')
+                .insert(newCatalog)
+                .select('id,owner_id,slug,store_name,whatsapp_number,currency,categories,products,updated_at')
+                .single();
+            if (fallback.error) throw fallback.error;
+            return fallback.data;
         }
 
         async function loadPublicCatalog(slug, version) {
             if (version !== authStateVersion) return;
             clearCatalogView();
             if (!slug) {
-                showStoreStatus(
-                    'Bienvenido a tu catálogo',
-                    'Abre el enlace de una tienda para ver sus productos, o entra al menú para crear una cuenta y tu propio catálogo.'
-                );
+                hideStoreStatus();
+                await loadStoreDirectory();
                 return;
             }
 
             try {
-                const { data, error } = await supabaseClient
+                let result = await supabaseClient
                     .from('catalogs')
-                    .select('id,owner_id,slug,store_name,whatsapp_number,currency,categories,products,subscription_ends_at,updated_at')
+                    .select('id,owner_id,slug,store_name,store_description,store_logo,whatsapp_number,currency,categories,products,subscription_ends_at,updated_at')
                     .eq('slug', slug.toLowerCase())
                     .maybeSingle();
+                if (isMissingCatalogColumnError(result.error)) {
+                    result = await supabaseClient
+                        .from('catalogs')
+                        .select('id,owner_id,slug,store_name,whatsapp_number,currency,categories,products,updated_at')
+                        .eq('slug', slug.toLowerCase())
+                        .maybeSingle();
+                }
+                const { data, error } = result;
                 if (error) throw error;
                 if (version !== authStateVersion) return;
                 if (!data) {
@@ -1775,13 +2073,112 @@
             showOnlyReserved = false;
             document.getElementById('search-input').value = '';
             document.getElementById('clear-search-btn').classList.add('hidden');
+            document.getElementById('catalog-view').hidden = true;
+            document.getElementById('store-header-search').hidden = true;
+            document.getElementById('store-header-logo').hidden = false;
+            document.getElementById('store-header-logo-image').hidden = true;
+            document.getElementById('store-header-logo-image').removeAttribute('src');
             renderTags();
             renderProducts();
             renderCart();
         }
 
+        function isMissingCatalogColumnError(error) {
+            if (!error) return false;
+            const code = String(error.code || '');
+            const message = String(error.message || '').toLower();
+            return code === '42703' ||
+                code === 'PGRST204' ||
+                message.includes('column') ||
+                message.includes('schema cache');
+        }
+
+        async function loadStoreDirectory() {
+            const directory = document.getElementById('store-directory');
+            const grid = document.getElementById('store-directory-grid');
+            directory.hidden = false;
+            document.getElementById('catalog-view').hidden = true;
+            grid.innerHTML = '<p class="text-sm text-slate-500">Cargando tiendas...</p>';
+
+            try {
+                let result = await supabaseClient
+                    .from('catalogs')
+                    .select('id,slug,store_name,store_description,store_logo,categories,products,subscription_ends_at')
+                    .order('store_name', { ascending: true });
+                if (isMissingCatalogColumnError(result.error)) {
+                    result = await supabaseClient
+                        .from('catalogs')
+                        .select('id,slug,store_name,categories,products')
+                        .order('store_name', { ascending: true });
+                }
+                const { data, error } = result;
+                if (error) throw error;
+
+                const stores = (data || []).filter(isCatalogSubscriptionActive);
+                if (stores.length === 0) {
+                    grid.innerHTML = '<p class="text-sm text-slate-500">Todavía no hay tiendas disponibles.</p>';
+                    return;
+                }
+
+                grid.innerHTML = stores.map(store => {
+                    const productCount = Array.isArray(store.products) ? store.products.length : 0;
+                    const categoryCount = Array.isArray(store.categories) ? store.categories.length : 0;
+                    const storeDescription = String(store.store_description || '').trim();
+                    const storeLogo = String(store.store_logo || '').trim();
+                    return `
+                        <article class="store-directory-card">
+                            <div>
+                                <div class="store-directory-card-header">
+                                    ${storeLogo
+                                        ? `<img class="store-directory-logo" src="${escapeHtml(storeLogo)}" alt="Logo de ${escapeHtml(store.store_name || 'la tienda')}">`
+                                        : `<div class="store-directory-icon"><i data-lucide="store" class="w-6 h-6"></i></div>`}
+                                    <h2 class="store-directory-card-name">${escapeHtml(store.store_name || 'Mi Tienda')}</h2>
+                                </div>
+                                ${storeDescription
+                                    ? `<p class="store-directory-description">${escapeHtml(storeDescription)}</p>`
+                                    : `<p>Sin descripción disponible.</p>`}
+                                <p>${productCount} producto${productCount === 1 ? '' : 's'} · ${categoryCount} etiqueta${categoryCount === 1 ? '' : 's'}</p>
+                            </div>
+                            <button type="button" class="store-directory-open" onclick="openStoreDirectoryEntry('${escapeHtml(store.slug)}')">
+                                Entrar a la tienda
+                                <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                            </button>
+                        </article>
+                    `;
+                }).join('');
+                lucide.createIcons();
+            } catch (error) {
+                console.error('Error cargando las tiendas:', error);
+                grid.innerHTML = '<p class="text-sm text-rose-600">No se pudieron cargar las tiendas.</p>';
+            }
+        }
+
+        async function openStoreDirectoryEntry(slug) {
+            if (!slug) return;
+            const url = new URL(window.location.href);
+            url.searchParams.set('store', slug);
+            window.history.pushState({}, '', url);
+            await loadPublicCatalog(slug, ++authStateVersion);
+        }
+
+        async function returnToStoreDirectory() {
+            hideSubscriptionOverlay();
+            const url = new URL(window.location.href);
+            url.searchParams.delete('store');
+            window.history.pushState({}, '', url);
+            clearCatalogView();
+            document.getElementById('back-to-directory-btn').hidden = true;
+            document.getElementById('store-header-search').hidden = true;
+            document.getElementById('store-title-display').textContent = 'Catálogos';
+            document.getElementById('store-subtitle-display').textContent = 'Elige una tienda para ver su catálogo';
+            applyAdminMode(false);
+            await loadStoreDirectory();
+        }
+
         function isCatalogSubscriptionActive(catalog) {
-            if (!catalog || !catalog.subscription_ends_at) return false;
+            if (!catalog) return false;
+            if (!Object.prototype.hasOwnProperty.call(catalog, 'subscription_ends_at')) return true;
+            if (!catalog.subscription_ends_at) return false;
             const rawEndDate = String(catalog.subscription_ends_at).trim();
             const normalizedEndDate = /^\d{4}-\d{2}-\d{2}$/.test(rawEndDate)
                 ? `${rawEndDate}T23:59:59`
@@ -1795,6 +2192,7 @@
                 clearCatalogView();
                 currentCatalog = catalog;
                 currentStoreSlug = catalog.slug;
+                document.getElementById('store-directory').hidden = true;
                 applyAdminMode(false);
                 const endDateText = catalog.subscription_ends_at
                     ? `Fecha registrada: ${catalog.subscription_ends_at}`
@@ -1812,6 +2210,8 @@
             settings = {
                 ...DEFAULT_SETTINGS,
                 storeName: catalog.store_name || 'Mi Tienda',
+                storeDescription: catalog.store_description || '',
+                storeLogo: catalog.store_logo || '',
                 whatsappNumber: catalog.whatsapp_number || '',
                 currency: catalog.currency || '$',
                 categories: Array.isArray(catalog.categories) ? catalog.categories : []
@@ -1819,6 +2219,10 @@
             cart = loadCartForStore(currentStoreSlug);
             syncCategoriesWithProducts();
             applySettingsToUI();
+            document.getElementById('store-directory').hidden = true;
+            document.getElementById('catalog-view').hidden = false;
+            document.getElementById('store-header-search').hidden = false;
+            document.getElementById('back-to-directory-btn').hidden = false;
             renderTags();
             renderProducts();
             renderCart();
@@ -1904,13 +2308,27 @@
                 return false;
             }
             try {
-                const { data, error } = await supabaseClient
+                let result = await supabaseClient
                     .from('catalogs')
                     .update({ ...fields, updated_at: new Date().toISOString() })
                     .eq('id', currentCatalog.id)
                     .eq('owner_id', currentUser.id)
-                    .select('id,owner_id,slug,store_name,whatsapp_number,currency,categories,products,subscription_ends_at,updated_at')
+                    .select('id,owner_id,slug,store_name,store_description,store_logo,whatsapp_number,currency,categories,products,subscription_ends_at,updated_at')
                     .single();
+                if (isMissingCatalogColumnError(result.error)) {
+                    const compatibleFields = { ...fields };
+                    delete compatibleFields.store_description;
+                    delete compatibleFields.store_logo;
+                    delete compatibleFields.subscription_ends_at;
+                    result = await supabaseClient
+                        .from('catalogs')
+                        .update({ ...compatibleFields, updated_at: new Date().toISOString() })
+                        .eq('id', currentCatalog.id)
+                        .eq('owner_id', currentUser.id)
+                        .select('id,owner_id,slug,store_name,whatsapp_number,currency,categories,products,updated_at')
+                        .single();
+                }
+                const { data, error } = result;
                 if (error) throw error;
                 currentCatalog = data;
                 return true;
@@ -1935,6 +2353,8 @@
         async function saveSettingsToCloud() {
             return saveCatalogToCloud({
                 store_name: settings.storeName,
+                store_description: settings.storeDescription,
+                store_logo: settings.storeLogo,
                 whatsapp_number: settings.whatsappNumber,
                 currency: settings.currency,
                 categories: settings.categories,
@@ -1944,6 +2364,18 @@
 
         function applySettingsToUI() {
             document.getElementById('store-title-display').textContent = settings.storeName;
+            document.getElementById('store-subtitle-display').textContent = 'Catálogo Digital & Apartados';
+            const logoIcon = document.getElementById('store-header-logo');
+            const logoImage = document.getElementById('store-header-logo-image');
+            if (settings.storeLogo) {
+                logoImage.src = settings.storeLogo;
+                logoImage.hidden = false;
+                logoIcon.hidden = true;
+            } else {
+                logoImage.removeAttribute('src');
+                logoImage.hidden = true;
+                logoIcon.hidden = false;
+            }
             document.title = `${settings.storeName} - Catálogo Interactivo`;
         }
 
@@ -2270,6 +2702,7 @@
 
             if (cart.length === 0) {
                 footer.classList.add('hidden');
+                footer.hidden = true;
                 container.innerHTML = `
                     <div class="h-full flex flex-col items-center justify-center text-center py-10">
                         <div class="w-16 h-16 rounded-2xl bg-slate-100 text-slate-400 flex items-center justify-center mb-3">
@@ -2284,6 +2717,7 @@
             }
 
             footer.classList.remove('hidden');
+            footer.hidden = false;
             let totalAmount = 0;
 
             container.innerHTML = cart.map(item => {
@@ -2433,6 +2867,40 @@
         // ==========================================
         // PANEL DE ADMINISTRACIÓN (CRUD)
         // ==========================================
+        function handleStoreLogoFile(event) {
+            const file = event.target.files && event.target.files[0];
+            const status = document.getElementById('cfg-store-logo-status');
+            const preview = document.getElementById('cfg-store-logo-preview');
+            if (!file) return;
+
+            if (!file.type.startsWith('image/')) {
+                event.target.value = '';
+                status.textContent = 'Selecciona una imagen válida.';
+                showToast('Selecciona una imagen válida.', 'warning');
+                return;
+            }
+            if (file.size > 5 * 1024 * 1024) {
+                event.target.value = '';
+                status.textContent = 'El logo supera el límite de 5 MB.';
+                showToast('El logo debe pesar 5 MB o menos.', 'warning');
+                return;
+            }
+
+            const reader = new FileReader();
+            reader.onload = () => {
+                settings.storeLogo = String(reader.result || '');
+                preview.src = settings.storeLogo;
+                preview.hidden = false;
+                status.textContent = `${file.name} preparado.`;
+            };
+            reader.onerror = () => {
+                event.target.value = '';
+                status.textContent = 'No se pudo leer el logo seleccionado.';
+                showToast('No se pudo leer el logo.', 'warning');
+            };
+            reader.readAsDataURL(file);
+        }
+
         function handleProductImageFile(event) {
             const file = event.target.files && event.target.files[0];
             const status = document.getElementById('prod-image-file-status');
@@ -2444,10 +2912,10 @@
                 showToast('Selecciona una imagen válida.', 'warning');
                 return;
             }
-            if (file.size > 1024 * 1024) {
+            if (file.size > 5 * 1024 * 1024) {
                 event.target.value = '';
-                status.textContent = 'La imagen supera el límite de 1 MB.';
-                showToast('La imagen debe pesar 1 MB o menos.', 'warning');
+                status.textContent = 'La imagen supera el límite de 5 MB.';
+                showToast('La imagen debe pesar 5 MB o menos.', 'warning');
                 return;
             }
 
@@ -2519,12 +2987,10 @@
                 return;
             }
             isAdminMode = enabled;
-            const banner = document.getElementById('admin-banner');
             const btn = document.getElementById('toggle-admin-btn');
+            const headerActions = document.getElementById('admin-header-actions');
 
-            banner.hidden = !isAdminMode;
-            banner.classList.toggle('hidden', !isAdminMode);
-            banner.setAttribute('aria-hidden', String(!isAdminMode));
+            headerActions.hidden = !isAdminMode;
             btn.setAttribute('aria-pressed', String(isAdminMode));
             btn.classList.toggle('bg-amber-500', isAdminMode);
             btn.classList.toggle('bg-white', !isAdminMode);
@@ -2707,7 +3173,7 @@
             const title = document.getElementById('product-modal-title');
             const form = document.getElementById('product-form');
             form.reset();
-            document.getElementById('prod-image-file-status').textContent = 'Máximo 1 MB por imagen.';
+            document.getElementById('prod-image-file-status').textContent = 'Máximo 5 MB por imagen.';
 
             if (productId) {
                 const p = products.find(item => item.id === productId);
@@ -2860,6 +3326,17 @@
             }
 
             document.getElementById('cfg-store-name').value = settings.storeName;
+            document.getElementById('cfg-store-description').value = settings.storeDescription;
+            document.getElementById('cfg-store-logo').value = '';
+            const logoPreview = document.getElementById('cfg-store-logo-preview');
+            if (settings.storeLogo) {
+                logoPreview.src = settings.storeLogo;
+                logoPreview.hidden = false;
+            } else {
+                logoPreview.removeAttribute('src');
+                logoPreview.hidden = true;
+            }
+            document.getElementById('cfg-store-logo-status').textContent = 'Máximo 5 MB. Puedes usar PNG, JPG o WebP.';
             document.getElementById('cfg-whatsapp').value = settings.whatsappNumber;
             document.getElementById('cfg-currency').value = settings.currency;
             renderCategorySettings(settings.categories.map(category => ({
@@ -2981,6 +3458,7 @@
             settings.categories = categoryEntries.map(entry => entry.value);
             syncCategoriesWithProducts();
             settings.storeName = document.getElementById('cfg-store-name').value.trim() || 'Mi Tienda';
+            settings.storeDescription = document.getElementById('cfg-store-description').value.trim().slice(0, 180);
             settings.whatsappNumber = document.getElementById('cfg-whatsapp').value.trim();
             settings.currency = document.getElementById('cfg-currency').value.trim() || '$';
 
