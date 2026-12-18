@@ -1106,6 +1106,55 @@
         #cart-footer[hidden] {
             display: none !important;
         }
+        #product-image-modal[hidden] {
+            display: none !important;
+        }
+        #product-image-modal {
+            position: fixed;
+            z-index: 90;
+            inset: 0;
+            display: grid;
+            place-items: center;
+            box-sizing: border-box;
+            padding: 1rem;
+            background: rgba(15, 23, 42, 0.88);
+            backdrop-filter: blur(8px);
+        }
+        .product-image-modal-content {
+            width: min(92vw, 900px);
+            max-height: calc(100vh - 2rem);
+            text-align: center;
+        }
+        .product-image-modal-content h2 {
+            margin: 0 0 0.65rem;
+            color: #fff;
+            font-size: 1rem;
+            font-weight: 750;
+        }
+        #product-image-modal-preview {
+            display: block;
+            width: 100%;
+            max-height: calc(100vh - 6rem);
+            border-radius: 1.25rem;
+            background: #fff;
+            object-fit: contain;
+            box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+        }
+        .product-image-modal-close {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            display: grid;
+            width: 2.75rem;
+            height: 2.75rem;
+            place-items: center;
+            border: 1px solid rgba(255, 255, 255, 0.25);
+            border-radius: 9999px;
+            background: rgba(15, 23, 42, 0.72);
+            color: #fff;
+            cursor: pointer;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.22);
+        }
         .cart-customer-card {
             padding: 1rem;
             border: 1px solid #dbeafe;
@@ -1287,6 +1336,9 @@
             height: 100%;
             object-fit: cover;
             transition: transform 450ms ease;
+        }
+        .product-image-frame > img:not(.product-image-unavailable) {
+            cursor: zoom-in;
         }
         .product-image-frame > img.product-image-unavailable {
             filter: grayscale(1);
@@ -1568,6 +1620,17 @@
         </div>
     </aside>
 
+    <!-- Visor ampliado de imagen del producto -->
+    <div id="product-image-modal" hidden role="dialog" aria-modal="true" aria-labelledby="product-image-modal-title">
+        <button type="button" id="product-image-modal-close" class="product-image-modal-close" aria-label="Cerrar imagen">
+            <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+        <div class="product-image-modal-content">
+            <h2 id="product-image-modal-title"></h2>
+            <img id="product-image-modal-preview" alt="">
+        </div>
+    </div>
+
     <!-- Modal Agregar / Editar Producto (Administrador) -->
     <div id="product-modal" hidden class="fixed inset-0 bg-slate-900/60 backdrop-blur-xs z-50 hidden items-center justify-center p-4 overflow-y-auto">
         <div class="bg-white rounded-3xl max-w-lg w-full shadow-2xl border border-slate-200 overflow-hidden my-auto">
@@ -1818,6 +1881,7 @@
                 if (event.key === 'Escape') {
                     closeHeaderMenu();
                     if (!document.getElementById('account-auth-modal').hidden) closeAccountModal();
+                        if (!document.getElementById('product-image-modal').hidden) closeProductImageModal();
                 }
             });
 
@@ -1843,6 +1907,10 @@
             });
             document.getElementById('prod-image-file').addEventListener('change', handleProductImageFile);
             document.getElementById('cfg-store-logo').addEventListener('change', handleStoreLogoFile);
+            document.getElementById('product-image-modal-close').addEventListener('click', closeProductImageModal);
+            document.getElementById('product-image-modal').addEventListener('click', (event) => {
+                if (event.target === event.currentTarget) closeProductImageModal();
+            });
 
             lucide.createIcons();
             if (!initializeSupabase()) {
@@ -2461,6 +2529,34 @@
             }
         }
 
+        function openProductImageModal(productId) {
+            const product = products.find(item => item.id === productId);
+            if (!product) return;
+            const modal = document.getElementById('product-image-modal');
+            const preview = document.getElementById('product-image-modal-preview');
+            const title = document.getElementById('product-image-modal-title');
+            const fallbackImg = `https://placehold.co/600x450/e2e8f0/475569?text=${encodeURIComponent(product.name)}`;
+            title.textContent = product.name;
+            preview.alt = `Imagen ampliada de ${product.name}`;
+            preview.src = product.image || fallbackImg;
+            preview.onerror = () => {
+                preview.onerror = null;
+                preview.src = fallbackImg;
+            };
+            modal.hidden = false;
+            document.body.style.overflow = 'hidden';
+            lucide.createIcons();
+            document.getElementById('product-image-modal-close').focus();
+        }
+
+        function closeProductImageModal() {
+            const modal = document.getElementById('product-image-modal');
+            if (modal.hidden) return;
+            modal.hidden = true;
+            document.getElementById('product-image-modal-preview').removeAttribute('src');
+            document.body.style.overflow = '';
+        }
+
         function escapeHtml(value) {
             return String(value).replace(/[&<>"']/g, character => ({
                 '&': '&amp;',
@@ -2567,6 +2663,7 @@
                             <img src="${product.image || fallbackImg}" 
                                  alt="${product.name}" 
                                  onerror="this.onerror=null;this.src='${fallbackImg}';"
+                                 onclick="openProductImageModal('${escapeHtml(product.id)}')"
                                  class="${outOfStock ? 'product-image-unavailable opacity-60 grayscale' : ''}">
                             
                             <!-- Badge de Stock -->
