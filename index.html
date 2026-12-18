@@ -176,6 +176,39 @@
         #store-header-logo-image[hidden] {
             display: none;
         }
+        #subscription-reminder[hidden] {
+            display: none !important;
+        }
+        #subscription-reminder {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.75rem;
+            margin: 0.45rem 0 0.15rem;
+            padding: 0.65rem 0.75rem;
+            border: 1px solid #fde68a;
+            border-radius: 0.85rem;
+            background: linear-gradient(135deg, #fffbeb, #fff7ed);
+            color: #92400e;
+            box-shadow: 0 5px 14px rgba(180, 83, 9, 0.08);
+        }
+        #subscription-reminder-message {
+            min-width: 0;
+            font-size: 0.78rem;
+            font-weight: 700;
+        }
+        #subscription-reminder-pay {
+            flex: 0 0 auto;
+            border: 0;
+            border-radius: 0.65rem;
+            background: #059669;
+            color: #fff;
+            padding: 0.45rem 0.65rem;
+            font: inherit;
+            font-size: 0.75rem;
+            font-weight: 750;
+            cursor: pointer;
+        }
         @media (max-width: 640px) {
             .store-header-actions {
                 gap: 0.35rem;
@@ -727,6 +760,10 @@
         #account-auth-error[hidden],
         .account-signup-field[hidden] {
             display: none !important;
+        }
+        #account-free-trial-notice {
+            border-width: 1px;
+            box-shadow: 0 5px 14px rgba(16, 185, 129, 0.08);
         }
         #subscription-overlay[hidden] {
             display: none !important;
@@ -1503,6 +1540,10 @@
                         <p id="store-subtitle-display" class="text-xs text-slate-500 hidden sm:block">Elige una tienda para ver su catálogo</p>
                     </div>
                 </div>
+                <div id="subscription-reminder" hidden>
+                    <span id="subscription-reminder-message"></span>
+                    <button type="button" id="subscription-reminder-pay" onclick="paySubscription()">Pagar ahora</button>
+                </div>
             </div>
         </div>
 
@@ -1825,6 +1866,10 @@
                     <div class="account-auth-field">
                         <label for="account-whatsapp">WhatsApp con código de país</label>
                         <input id="account-whatsapp" class="account-auth-input" type="tel" placeholder="573001234567" autocomplete="tel" disabled>
+                    </div>
+                    <div id="account-free-trial-notice" class="mt-3 rounded-xl border border-emerald-200 bg-emerald-50 px-3.5 py-3 text-emerald-800">
+                        <p class="text-sm font-bold">Tu tienda incluye 30 días gratis</p>
+                        <p class="mt-1 text-xs leading-relaxed">Durante este período podrás usar tu catálogo sin costo. Al finalizar los 30 días deberás pagar una cuota mensual para continuar.</p>
                     </div>
                 </div>
                 <p id="account-auth-error" role="alert" hidden></p>
@@ -2173,6 +2218,7 @@
             document.getElementById('clear-search-btn').classList.add('hidden');
             document.getElementById('catalog-view').hidden = true;
             document.getElementById('store-header-search').hidden = true;
+            document.getElementById('subscription-reminder').hidden = true;
             document.getElementById('store-header-logo').hidden = false;
             document.getElementById('store-header-logo-image').hidden = true;
             document.getElementById('store-header-logo-image').removeAttribute('src');
@@ -2285,6 +2331,40 @@
             return Number.isFinite(endDate.getTime()) && endDate.getTime() > Date.now();
         }
 
+        function updateSubscriptionReminder(catalog) {
+            const reminder = document.getElementById('subscription-reminder');
+            const message = document.getElementById('subscription-reminder-message');
+            if (!catalog || !catalog.subscription_ends_at) {
+                reminder.hidden = true;
+                return;
+            }
+
+            const rawDate = String(catalog.subscription_ends_at).trim();
+            const normalizedDate = /^\d{4}-\d{2}-\d{2}$/.test(rawDate)
+                ? `${rawDate}T23:59:59`
+                : rawDate;
+            const endDate = new Date(normalizedDate);
+            if (!Number.isFinite(endDate.getTime())) {
+                reminder.hidden = true;
+                return;
+            }
+
+            const remainingMs = endDate.getTime() - Date.now();
+            if (remainingMs <= 0 || remainingMs > 7 * 24 * 60 * 60 * 1000) {
+                reminder.hidden = true;
+                return;
+            }
+
+            const remainingDays = Math.max(1, Math.ceil(remainingMs / (24 * 60 * 60 * 1000)));
+            const formattedDate = endDate.toLocaleDateString('es-CO', {
+                day: 'numeric',
+                month: 'long',
+                year: 'numeric'
+            });
+            message.textContent = `Recordatorio: tu cuota vence el ${formattedDate} (faltan ${remainingDays} día${remainingDays === 1 ? '' : 's'}).`;
+            reminder.hidden = false;
+        }
+
         function applyCatalogToPage(catalog, isOwner) {
             if (!isCatalogSubscriptionActive(catalog)) {
                 clearCatalogView();
@@ -2317,6 +2397,7 @@
             cart = loadCartForStore(currentStoreSlug);
             syncCategoriesWithProducts();
             applySettingsToUI();
+            updateSubscriptionReminder(catalog);
             document.getElementById('store-directory').hidden = true;
             document.getElementById('catalog-view').hidden = false;
             document.getElementById('store-header-search').hidden = false;
@@ -2433,6 +2514,7 @@
                 const { data, error } = result;
                 if (error) throw error;
                 currentCatalog = data;
+                updateSubscriptionReminder(currentCatalog);
                 return true;
             } catch (error) {
                 console.error('Error guardando el catálogo en Supabase:', error);
@@ -3157,7 +3239,7 @@
 
             title.textContent = signup ? 'Crea tu cuenta y tienda' : 'Inicia sesión';
             description.textContent = signup
-                ? 'Tu catálogo empezará vacío y podrás agregar tus propios productos.'
+                ? 'Tu tienda tendrá 30 días gratis. Al finalizar ese período deberás pagar una cuota mensual.'
                 : 'Ingresa con la cuenta propietaria para administrar tu catálogo.';
             submitButton.textContent = signup ? 'Crear cuenta y tienda' : 'Iniciar sesión';
             switchButton.innerHTML = signup
@@ -3242,9 +3324,9 @@
                     if (error) throw error;
                     closeAccountModal();
                     if (!data.session) {
-                        showToast('Cuenta creada. Confirma tu correo y luego inicia sesión.', 'info');
+                        showToast('Cuenta creada: tienes 30 días gratis. Después deberás pagar una cuota mensual.', 'success');
                     } else {
-                        showToast('Cuenta creada. Preparando tu tienda vacía…', 'info');
+                        showToast('Cuenta creada con 30 días gratis. Después deberá pagar una cuota mensual.', 'success');
                     }
                     return;
                 }
