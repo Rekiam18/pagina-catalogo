@@ -1529,7 +1529,7 @@
             try {
                 const { data, error } = await supabaseClient
                     .from('catalogs')
-                    .select('id,owner_id,slug,store_name,whatsapp_number,currency,categories,products,updated_at')
+                    .select('id,owner_id,slug,store_name,whatsapp_number,currency,categories,products,subscription_ends_at,updated_at')
                     .eq('owner_id', user.id)
                     .maybeSingle();
                 if (error) throw error;
@@ -1547,8 +1547,8 @@
 
                 currentCatalog = catalog;
                 updateStoreUrl(catalog.slug);
-                applyCatalogToPage(catalog, true);
-                applyAdminMode(true);
+                const catalogActive = applyCatalogToPage(catalog, true);
+                if (catalogActive) applyAdminMode(true);
             } catch (error) {
                 if (version !== authStateVersion) return;
                 console.error('Error cargando el catálogo de la cuenta:', error);
@@ -1608,12 +1608,13 @@
                 whatsapp_number: String(metadata.whatsapp_number || ''),
                 currency: '$',
                 categories: [],
-                products: []
+                products: [],
+                subscription_ends_at: new Date(Date.now() + (30 * 24 * 60 * 60 * 1000)).toISOString()
             };
             const { data, error } = await supabaseClient
                 .from('catalogs')
                 .insert(newCatalog)
-                .select('id,owner_id,slug,store_name,whatsapp_number,currency,categories,products,updated_at')
+                .select('id,owner_id,slug,store_name,whatsapp_number,currency,categories,products,subscription_ends_at,updated_at')
                 .single();
             if (error) throw error;
             return data;
@@ -1633,7 +1634,7 @@
             try {
                 const { data, error } = await supabaseClient
                     .from('catalogs')
-                    .select('id,owner_id,slug,store_name,whatsapp_number,currency,categories,products,updated_at')
+                    .select('id,owner_id,slug,store_name,whatsapp_number,currency,categories,products,subscription_ends_at,updated_at')
                     .eq('slug', slug.toLowerCase())
                     .maybeSingle();
                 if (error) throw error;
@@ -1666,7 +1667,31 @@
             renderCart();
         }
 
+        function isCatalogSubscriptionActive(catalog) {
+            if (!catalog || !catalog.subscription_ends_at) return false;
+            const rawEndDate = String(catalog.subscription_ends_at).trim();
+            const normalizedEndDate = /^\d{4}-\d{2}-\d{2}$/.test(rawEndDate)
+                ? `${rawEndDate}T23:59:59`
+                : rawEndDate;
+            const endDate = new Date(normalizedEndDate);
+            return Number.isFinite(endDate.getTime()) && endDate.getTime() > Date.now();
+        }
+
         function applyCatalogToPage(catalog, isOwner) {
+            if (!isCatalogSubscriptionActive(catalog)) {
+                clearCatalogView();
+                currentCatalog = catalog;
+                currentStoreSlug = catalog.slug;
+                applyAdminMode(false);
+                const endDateText = catalog.subscription_ends_at
+                    ? `Fecha registrada: ${catalog.subscription_ends_at}`
+                    : 'El catálogo no tiene una fecha de vencimiento registrada.';
+                showStoreStatus(
+                    'Catálogo suspendido',
+                    `Este catálogo está temporalmente desactivado porque la cuota mensual no está al día. ${endDateText}`
+                );
+                return false;
+            }
             currentCatalog = catalog;
             currentStoreSlug = catalog.slug;
             products = Array.isArray(catalog.products) ? catalog.products : [];
@@ -1685,6 +1710,7 @@
             renderCart();
             hideStoreStatus();
             if (!isOwner) applyAdminMode(false);
+            return true;
         }
 
         function updateStoreUrl(slug) {
@@ -1740,7 +1766,7 @@
                     .update({ ...fields, updated_at: new Date().toISOString() })
                     .eq('id', currentCatalog.id)
                     .eq('owner_id', currentUser.id)
-                    .select('id,owner_id,slug,store_name,whatsapp_number,currency,categories,products,updated_at')
+                    .select('id,owner_id,slug,store_name,whatsapp_number,currency,categories,products,subscription_ends_at,updated_at')
                     .single();
                 if (error) throw error;
                 currentCatalog = data;
@@ -2220,8 +2246,7 @@
 
             let total = 0;
             let lines = [
-                `¡Hola *${settings.storeName}*! 👋`,
-                `Me gustaría *apartar* los siguientes productos de su catálogo:`,
+                `¡Hola! 👋 Quiero apartar los siguientes productos:`,
                 ``
             ];
 
