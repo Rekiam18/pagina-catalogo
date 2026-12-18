@@ -2247,7 +2247,11 @@
         }
 
         function contactDirectWhatsApp() {
-            const cleanPhone = '573005586563';
+            const cleanPhone = settings.whatsappNumber.replace(/\D/g, '');
+            if (!cleanPhone) {
+                showToast('El propietario aún no configuró un número de WhatsApp.', 'warning');
+                return;
+            }
             const text = encodeURIComponent(`¡Hola ${settings.storeName}! Estuve viendo su catálogo digital y tengo una consulta.`);
             window.open(`https://wa.me/${cleanPhone}?text=${text}`, '_blank', 'noopener,noreferrer');
         }
