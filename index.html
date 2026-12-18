@@ -1355,6 +1355,10 @@
                         <label for="account-store-name">Nombre de tu tienda</label>
                         <input id="account-store-name" class="account-auth-input" type="text" maxlength="80" autocomplete="organization" disabled>
                     </div>
+                    <div class="account-auth-field mb-3">
+                        <label for="account-approval-code">Código de autorización *</label>
+                        <input id="account-approval-code" class="account-auth-input" type="text" maxlength="40" autocomplete="off" placeholder="Ingresa el código que recibiste" disabled>
+                    </div>
                     <div class="account-auth-field">
                         <label for="account-whatsapp">WhatsApp con código de país</label>
                         <input id="account-whatsapp" class="account-auth-input" type="tel" placeholder="573001234567" autocomplete="tel" disabled>
@@ -2247,7 +2251,9 @@
         }
 
         function contactDirectWhatsApp() {
-            const cleanPhone = settings.whatsappNumber.replace(/\D/g, '');
+            const cleanPhone = currentCatalog
+                ? settings.whatsappNumber.replace(/\D/g, '')
+                : '573005586563';
             if (!cleanPhone) {
                 showToast('El propietario aún no configuró un número de WhatsApp.', 'warning');
                 return;
@@ -2381,6 +2387,7 @@
             const password = document.getElementById('account-password');
             const confirmation = document.getElementById('account-password-confirm');
             const storeName = document.getElementById('account-store-name');
+            const approvalCode = document.getElementById('account-approval-code');
             const whatsapp = document.getElementById('account-whatsapp');
             const error = document.getElementById('account-auth-error');
 
@@ -2397,6 +2404,8 @@
             confirmation.required = signup;
             storeName.disabled = !signup;
             storeName.required = signup;
+            approvalCode.disabled = !signup;
+            approvalCode.required = signup;
             whatsapp.disabled = !signup;
             whatsapp.required = signup;
             password.minLength = signup ? 8 : 1;
@@ -2407,6 +2416,7 @@
             error.hidden = true;
             if (signup) {
                 storeName.value = '';
+                approvalCode.value = '';
                 whatsapp.value = '';
             }
             modal.hidden = false;
@@ -2448,10 +2458,14 @@
                 if (accountAuthMode === 'signup') {
                     const confirmation = document.getElementById('account-password-confirm').value;
                     const storeName = document.getElementById('account-store-name').value.trim();
+                    const approvalCode = document.getElementById('account-approval-code').value.trim();
                     const whatsapp = document.getElementById('account-whatsapp').value.replace(/\D/g, '');
                     if (password.length < 8) throw new Error('La contraseña debe tener al menos 8 caracteres.');
                     if (password !== confirmation) throw new Error('Las contraseñas no coinciden.');
                     if (!storeName) throw new Error('Escribe el nombre de tu tienda.');
+                    if (approvalCode !== '6364934') {
+                        throw new Error('Código de autorización incorrecto. Primero realiza el pago y solicita el permiso.');
+                    }
                     if (whatsapp.length < 7 || whatsapp.length > 20) {
                         throw new Error('Escribe un número de WhatsApp válido con código de país.');
                     }
@@ -2464,7 +2478,8 @@
                             data: {
                                 store_slug: slug,
                                 store_name: storeName,
-                                whatsapp_number: whatsapp
+                                whatsapp_number: whatsapp,
+                                authorized_by_owner: true
                             }
                         }
                     });
